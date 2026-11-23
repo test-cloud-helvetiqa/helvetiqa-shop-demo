@@ -51,7 +51,7 @@ app.get('/version', (_request, response) => json(response, 200, VERSION))
 
 app.get('/api/products', (_request, response) => json(response, 200, PRODUCTS))
 
-app.post('/api/cart', async (request, response) => {
+app.post('/api/basket', async (request, response) => {
   const { cartId = 'default', productId } = await readBody(request)
   const product = PRODUCTS.find((item) => item.id === productId)
   if (!product) return json(response, 400, { error: 'Unknown product' })
