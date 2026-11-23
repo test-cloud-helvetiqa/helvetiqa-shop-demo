@@ -13,7 +13,7 @@ function render(filter) {
   for (const product of products.filter((item) => item.name.toLowerCase().includes(filter.toLowerCase()))) {
     const row = document.createElement('li')
     row.dataset.testid = 'product-card'
-    row.innerHTML = `<span class="name"></span> <span class="price">€${product.price}</span> <button type="button" data-testid="add-to-cart">Add to cart</button>`
+    row.innerHTML = `<span class="name"></span> <span class="price">€${product.price}</span> <button type="button" data-testid="add-item">Add to cart</button>`
     row.querySelector('.name').textContent = product.name
     row.querySelector('button').addEventListener('click', () => add(product.id))
     list.appendChild(row)
@@ -21,7 +21,7 @@ function render(filter) {
 }
 
 async function add(productId) {
-  const response = await fetch('/api/cart', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cartId, productId }) })
+  const response = await fetch('/api/basket', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cartId, productId }) })
   last = await response.json()
   count.textContent = String(last.count)
   checkout.disabled = last.count === 0
