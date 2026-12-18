@@ -2,7 +2,7 @@
 const list = document.getElementById('products')
 const count = document.querySelector('[data-testid="cart-count"]')
 const checkout = document.getElementById('checkout')
-const total = document.querySelector('[data-testid="order-total"]')
+const total = document.querySelector('[data-testid="basket-total"]')
 let products = []
 let last = { count: 0, total: 0 }
 // Each page has its own cart.
